@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EAEAEA">
+<meta name="robots" content="noindex, nofollow">  <!-- remove at launch -->
+<title>Printinė — Fine Print Shop</title>
+<meta name="description" content="Limituoto tiražo lietuvių fotografijos, tapybos, iliustracijų darbai. Spaudos galerija-parduotuvė Rūdninkų g. 20, Vilnius.">
+<link rel="preload" as="image" href="assets/hero/hero-1-1600.jpg" imagesrcset="assets/hero/hero-1-800.jpg 800w, assets/hero/hero-1-1600.jpg 1600w" imagesizes="100vw">
+<style>
+:root{
+  --bg:#EAEAEA;
+  --stage:#DCDCDC;
+  --ink:#0F0E0C;
+  --muted:#77746D;
+  --line:rgba(15,14,12,.22);
+  --rule:rgba(15,14,12,.85);
+  --red:#D92B2B;
+  --g:clamp(16px,2.67vw,48px);         /* side gutter: 16px phone → 38px @1440 */
+  --gap:clamp(16px,2.67vw,40px);       /* column gap */
+  --hh:56px;                            /* header height (updated in JS) */
+  --f:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hh) + 12px)}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.4 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{padding-left:max(var(--g),env(safe-area-inset-left));padding-right:max(var(--g),env(safe-area-inset-right))}
+.meta{font-size:11px;letter-spacing:.03em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.u{text-underline-offset:4px;text-decoration-thickness:1px}
+.u:hover,.u[aria-current="page"]{text-decoration-line:underline}
+.dash-b{background-image:linear-gradient(to right,var(--rule) 50%,transparent 0);background-size:12px 1px;background-repeat:repeat-x;background-position:left bottom}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:30;background:var(--bg)}
+.top-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
+.brand img{height:clamp(26px,3.4vw,44px);width:auto}
+.brand{grid-column:1/5;justify-self:start}
+nav.main{grid-column:9/12;justify-self:start;display:flex;gap:clamp(16px,2vw,28px);font-size:14px}   /* starts on column 9 = same line as hero/about text */
+.cartbtn{grid-column:12/13;justify-self:end}
+.cartbtn{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:40px}
+.cdot{min-width:12px;height:12px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:10px;line-height:12px;text-align:center;font-variant-numeric:tabular-nums;transition:transform .2s}
+.cdot.has{min-width:18px;height:18px;line-height:18px;padding:0 5px}
+.cdot.bump{transform:scale(1.35)}
+@media (max-width:860px){
+  .top-in{grid-template-columns:auto 1fr auto;column-gap:16px}
+  .brand,nav.main,.cartbtn{grid-column:auto}
+  nav.main{justify-self:end;margin-right:clamp(4px,3vw,32px)}
+}
+@media (max-width:560px){
+  .top-in{column-gap:10px}
+  nav.main{margin-right:4px;gap:14px}
+  .cartbtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cdot{min-width:22px;height:22px;line-height:22px;font-size:11px;padding:0 6px}
+  .cdot:empty::after{content:"0"}
+}
+
+/* ---------- type ---------- */
+h1,h2{font-family:"Helvetica Neue Medium","HelveticaNeue-Medium",var(--f);font-weight:500;letter-spacing:-.035em}
+.display{font-size:clamp(34px,3.9vw,64px);line-height:1.02}
+.h2{font-size:clamp(30px,4.2vw,68px);line-height:1.02}
+.lead{font-size:clamp(15px,1.15vw,17px);line-height:1.4;max-width:34ch}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;padding:12px 16px;background:var(--ink);color:var(--bg);font-size:14px;border:1px solid var(--ink);transition:background .15s,color .15s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.link{font-size:14px;border-bottom:1px solid currentColor;padding-bottom:1px;white-space:nowrap}
+.link:hover{color:var(--muted)}
+
+/* ---------- section bar ---------- */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:8px 0;border-top:1px solid var(--rule);font-size:13px}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:20px;padding-top:clamp(24px,4.5vw,64px);align-items:end}
+.hero h1{grid-column:1/8;max-width:12.6em}
+.hero .side{grid-column:9/13;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-bottom:8px}
+/* hero collage: photos pop in on top of each other; the ones below turn black & white */
+.stack{grid-column:1/-1;position:relative;aspect-ratio:1375/870;margin-top:clamp(12px,3vw,44px)}
+.stack .ly{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);object-fit:cover;opacity:0;filter:grayscale(1) contrast(.82) brightness(1.12);transition:filter .3s ease}  /* layers underneath: B&W, softened */
+.stack .ly.on{opacity:1}
+.stack .ly.top{filter:none;animation:pop .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .stack{aspect-ratio:4/5}
+  .stack .ly{left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh)}
+}
+@media (max-width:860px){
+  .hero h1,.hero .side{grid-column:1/-1}
+  .hero .side{padding-bottom:0}
+}
+.about{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:20px;padding-top:clamp(56px,8vw,120px)}
+.about h2{grid-column:1/7}
+.about .txt{grid-column:9/13;display:grid;gap:14px;font-size:clamp(14px,1.05vw,15px);line-height:1.45;max-width:46ch;padding-top:6px}
+@media (max-width:860px){.about h2,.about .txt{grid-column:1/-1}}
+.block{padding-top:clamp(56px,8vw,120px)}
+
+/* ---------- product grid ---------- */
+.filters{display:flex;gap:6px 20px;font-size:13px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:auto}
+.filters::-webkit-scrollbar{display:none}
+.filters button{color:var(--muted);white-space:nowrap;min-height:36px}
+.filters button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.grid{--cols:2;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  background-image:linear-gradient(to right,var(--line) 50%,transparent 0),linear-gradient(to bottom,var(--line) 50%,transparent 0);
+  background-size:14px 1px,1px 14px;background-position:left top,left top;background-repeat:repeat-x,repeat-y}
+@media (min-width:640px){.grid{--cols:3}}
+@media (min-width:1024px){.grid{--cols:4}}
+@media (min-width:1800px){.grid{--cols:5}}
+/* home "Nauji darbai": never leave an orphan row — 2×2 on phones, 3 on tablets, 4 on desktop */
+@media (min-width:640px) and (max-width:1023px){#featured .card:nth-child(n+4){display:none}}
+@media (min-width:1800px){#featured{--cols:4}}
+.card{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(8px,1vw,14px);
+  background-image:linear-gradient(to right,var(--line) 50%,transparent 0),linear-gradient(to bottom,var(--line) 50%,transparent 0);
+  background-size:14px 1px,1px 14px;background-position:left bottom,right top;background-repeat:repeat-x,repeat-y;transition:background-color .2s}
+@media (hover:hover){.card:hover{background-color:rgba(255,255,255,.4)}}
+.card .no{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:16px}
+.frame{aspect-ratio:1/1;display:grid;place-items:center;margin:4px 0 12px}
+.mat{background:#fff;aspect-ratio:1/1.414;width:62%;padding:2.8%;display:flex;align-items:center;justify-content:center}
+.mat.w{aspect-ratio:1.414/1;width:86%}
+.mat img{max-width:100%;max-height:100%;width:auto;height:auto}
+@media (max-width:639px){.mat{width:70%}.mat.w{width:94%}}
+.card .cap{display:grid;grid-template-columns:1fr auto;gap:1px 10px;font-size:13px;line-height:1.3;margin-top:auto}
+.card .cap .t{overflow:hidden;text-overflow:ellipsis}
+.card .cap .a{color:var(--muted);grid-column:1/-1}
+.card .cap .pr{text-align:right;grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+.sold{color:var(--red)}
+@media (max-width:639px){
+  .card .cap{grid-template-columns:1fr;font-size:12.5px}
+  .card .cap .pr{grid-column:1;grid-row:auto;text-align:left;margin-top:3px}
+  .card .cap .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+/* gift-card cell */
+.card.gift{background-color:var(--ink);color:#fff}
+@media (hover:hover){.card.gift:hover{background-color:#000}}
+.card.gift .no{color:#9b978f}
+.card.gift .cap .a{color:#9b978f}
+.gcard{width:86%;aspect-ratio:425/283;background:#fff}
+.gcard img{width:100%;height:100%}
+@media (max-width:639px){.gcard{width:94%}}
+.empty{padding:40px 0;color:var(--muted);grid-column:1/-1}
+
+/* full-bleed card — "Kiti produktai" (magazines, books, film…) */
+.card.full{color:#fff;overflow:hidden;background-color:var(--stage)}
+.card.full .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.card.full:hover .bgimg{transform:scale(1.04)}.card.full:hover{background-color:var(--stage)}}
+.card.full .no,.card.full .cap .a{color:rgba(255,255,255,.8)}
+.card.full .frame{visibility:hidden}
+.card.full::before,.card.full::after,.zoom::before,.zoom::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:1}
+.card.full::before,.zoom::before{top:0;height:64px;background:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,0))}
+.card.full::after,.zoom::after{bottom:0;height:42%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.34))}
+.card>.no,.card>.cap{position:relative;z-index:2}
+
+/* hover: zoomed fragments of the print (mouse devices only) */
+.zoom{position:absolute;inset:0;overflow:hidden;opacity:0;z-index:1;pointer-events:none;background:var(--stage)}
+.zoom img{width:100%;height:100%;object-fit:cover;transform:scale(1.8)}
+@media (hover:hover){
+  .card:not(.gift):not(.full):hover .zoom{opacity:1}
+  .card:not(.gift):not(.full):hover>.no,.card:not(.gift):not(.full):hover>.cap{color:#fff}
+  .card:not(.gift):not(.full):hover .cap .a,.card:not(.gift):not(.full):hover>.no{color:rgba(255,255,255,.8)}
+}
+/* hover: one static zoomed-in fragment, no animation */
+
+/* author dropdown */
+.shopbar .right{display:flex;align-items:center;gap:24px;flex:none}
+.shopbar .filters{flex:1 1 auto;min-width:0}
+.dd{position:relative}
+.ddbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;min-height:36px;white-space:nowrap}
+.ddbtn svg{transition:transform .2s}
+.ddbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ddpanel{position:absolute;right:0;top:calc(100% + 6px);width:min(300px,calc(100vw - 2*var(--g)));background:var(--bg);border:1px solid var(--ink);padding:6px 16px 14px;z-index:20;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.ddpanel[hidden]{display:none}
+.ddpanel label{display:flex;align-items:center;gap:10px;min-height:42px;font-size:14px;cursor:pointer}
+.ddpanel label .c{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ddpanel input{appearance:none;-webkit-appearance:none;width:15px;height:15px;border:1px solid var(--ink);margin:0;flex:none;display:grid;place-items:center;cursor:pointer}
+.ddpanel input:checked{background:var(--ink)}
+.ddpanel input:checked::after{content:"";width:7px;height:4px;border-left:1.4px solid var(--bg);border-bottom:1.4px solid var(--bg);transform:translateY(-1px) rotate(-45deg)}
+.ddfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px}
+.ddfoot .clr{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.ddfoot .btn{min-height:40px;padding:8px 14px;font-size:13px}
+@media (max-width:639px){
+  .ddpanel{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;border:0;border-top:1px solid var(--ink);padding:8px max(var(--g),env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));z-index:45;box-shadow:0 -20px 50px -20px rgba(0,0,0,.35)}
+  .ddpanel label{min-height:48px;font-size:15px}
+  .ddfoot .btn{min-height:48px;padding:12px 18px}
+}
+
+/* ---------- instagram ---------- */
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.ig a{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--stage)}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+@media (hover:hover){.ig a:hover img{transform:scale(1.03)}}
+.ig .pin{position:absolute;left:8px;top:8px;background:rgba(15,14,12,.75);color:#fff;font-size:10px;padding:3px 6px;text-transform:uppercase;letter-spacing:.03em}
+@media (min-width:1024px){.ig a:nth-child(n+5){display:none}}
+/* phones & tablets: one swipeable row, next post peeking */
+@media (max-width:1023px){
+  .ig{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-left:calc(var(--g)*-1);margin-right:calc(var(--g)*-1);padding:0 var(--g);scroll-padding:0 var(--g)}
+  .ig::-webkit-scrollbar{display:none}
+  .ig a{flex:0 0 40%;scroll-snap-align:start}
+}
+@media (max-width:639px){.ig a{flex-basis:72%}}
+
+/* ---------- shop page ---------- */
+.phead{padding:clamp(28px,5vw,64px) 0 clamp(16px,2.4vw,28px)}
+.shopbar{position:sticky;top:var(--hh);z-index:5;background:var(--bg)}
+@media (max-width:480px){#shopCount{display:none}}
+
+/* ---------- product page ---------- */
+.crumbs{display:flex;gap:8px;padding:14px 0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.crumbs a:hover{color:var(--ink)}
+.pd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.galwrap{grid-column:1/8;min-width:0}
+.gal{display:flex;flex-direction:column;gap:8px}
+.gal .stage{aspect-ratio:1/1.05;background:var(--stage);display:grid;place-items:center}
+.paper{background:#fff;padding:2.6%;width:62%}
+.paper.w{width:76%}
+.paper img{width:100%;height:auto}
+.gal .more{width:100%;height:auto;background:var(--stage)}
+.info{grid-column:8/13;position:sticky;top:calc(var(--hh) + 16px);display:flex;flex-direction:column;padding-bottom:24px}
+.info h1{font-size:clamp(32px,3.6vw,60px);line-height:1}
+.info .by{font-size:clamp(15px,1.25vw,18px);margin-top:8px;color:var(--muted)}
+.info .desc{margin-top:20px;max-width:46ch;line-height:1.45}
+.sizes{margin-top:clamp(20px,2.5vw,32px);border-top:1px solid var(--rule)}
+.sizes button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;text-align:left}
+.sizes button .p{margin-left:auto;font-variant-numeric:tabular-nums}
+.radio{width:14px;height:14px;border:1px solid var(--ink);border-radius:50%;position:relative;flex:none}
+.sizes button[aria-checked="true"] .radio::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--ink)}
+.add{margin-top:clamp(20px,2.5vw,32px);width:100%;min-height:56px;padding:16px 18px;font-size:15px}
+.specs{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:110px 1fr;gap:8px 16px;font-size:14px}
+.specs dt{color:var(--muted)}
+.note{margin-top:24px;font-size:13px;color:var(--muted);line-height:1.45;max-width:52ch}
+.counter{display:none}
+@media (max-width:899px){
+  .pd{display:block}
+  .gal{flex-direction:row;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-left:calc(var(--g)*-1);margin-right:calc(var(--g)*-1);position:relative}
+  .gal::-webkit-scrollbar{display:none}
+  .gal>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1/1}
+  .gal .stage{aspect-ratio:1/1}
+  .gal .more{height:100%;object-fit:cover}
+  .paper{width:66%}.paper.w{width:84%}
+  .galwrap{position:relative}
+  .counter{display:block;position:absolute;right:10px;bottom:10px;background:rgba(15,14,12,.72);color:#fff;font-size:11px;padding:4px 8px;font-variant-numeric:tabular-nums;pointer-events:none}
+  .info{position:static;padding-top:18px}
+}
+@media (min-width:600px) and (max-width:899px){.gal>*,.gal .stage{aspect-ratio:4/3}.paper{width:42%}.paper.w{width:60%}}
+/* mobile buy bar */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px max(var(--g),env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(var(--g),env(safe-area-inset-left));
+  background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;display:none}
+.buybar .btn{width:100%;min-height:52px;font-size:15px}
+.buybar .t{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:899px){.buybar{display:block}body.buy-on .buybar{transform:none}}
+
+/* ---------- contacts ---------- */
+.contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:32px;padding-top:clamp(28px,4vw,56px);align-items:start}
+.contact .info2{grid-column:1/6}
+.contact .ph{grid-column:7/13;display:grid;grid-template-columns:4fr 5fr;gap:8px;align-items:start}
+.contact .ph img{width:100%;height:auto;background:var(--stage)}
+.addr{font-size:clamp(38px,4.7vw,76px);line-height:1;letter-spacing:-.045em}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.dot.on{background:#2E9B57}
+.rows{margin-top:clamp(28px,3.4vw,48px);border-top:1px solid var(--rule)}
+.rows .r{display:grid;grid-template-columns:clamp(96px,11vw,160px) 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rows .r .k{color:var(--muted);font-size:14px;padding-top:1px}
+.rows a{display:inline-block;min-height:24px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 24px}
+.hours span{color:var(--muted)}
+.hours span.today{color:var(--ink)}
+@media (max-width:860px){.contact .info2,.contact .ph{grid-column:1/-1}}
+
+/* ---------- footer ---------- */
+footer{margin-top:clamp(72px,10vw,140px);padding-top:28px;padding-bottom:max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);font-size:14px;line-height:1.55}
+footer .cols .k{color:var(--muted)}
+footer .logo{width:100%;height:auto;margin:clamp(32px,4.4vw,64px) 0 clamp(20px,4vw,56px)}
+footer .bottom{display:flex;justify-content:space-between;gap:12px}
+@media (max-width:700px){footer .cols{grid-template-columns:1fr 1fr;row-gap:22px}}
+body.on-product footer{padding-bottom:calc(max(20px,env(safe-area-inset-bottom)) + 90px)}
+@media (min-width:900px){body.on-product footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}}
+
+/* ---------- cart ---------- */
+.scrim{position:fixed;inset:0;background:rgba(15,14,12,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:41;transform:translateX(101%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))}
+body.cart-open .scrim{opacity:1;pointer-events:auto}
+body.cart-open .drawer{transform:none}
+body.cart-open{overflow:hidden}
+.drawer h2{font-size:32px;margin:0 0 16px}
+#lines{overflow-y:auto;flex:1 1 auto;min-height:0}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:14px}
+.line .th{aspect-ratio:1/1.414;padding:3px;background:#fff;display:flex;align-items:center;justify-content:center}
+.line .th img{max-width:100%;max-height:100%}
+.line .th.g{background:var(--ink)}
+.qty{display:inline-flex;gap:4px;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}
+.qty button{color:var(--ink);min-width:32px;min-height:32px}
+.sum{border-top:1px solid var(--rule);padding-top:14px}
+.sum .row{display:flex;justify-content:space-between;font-size:18px;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--ink);color:var(--bg);padding:12px 16px;font-size:13px;z-index:50;transition:transform .3s;max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+body.on-product.buy-on .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+
+.view{display:none}
+.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="hdr">
+  <div class="top-in wrap dash-b">
+    <a class="brand" href="#/" aria-label="Printinė — pradžia"><img src="assets/logo.svg" alt="Printinė" width="254" height="60"></a>
+    <nav class="main" aria-label="Pagrindinė navigacija">
+      <a class="u" href="#/parduotuve" data-nav="parduotuve">Parduotuvė</a>
+      <a class="u" href="#/kontaktai" data-nav="kontaktai">Kontaktai</a>
+    </nav>
+    <button class="cartbtn u" id="cartBtn" aria-label="Krepšelis"><span class="lbl">Krepšelis</span><span class="cdot" id="cartN"></span></button>
+  </div>
+</header>
+
+<!-- HOME -->
+<main class="view wrap" id="v-home">
+  <section class="hero">
+    <h1 class="display">Limituoto tiražo lietuvių fotografijos, tapybos, iliustracijų darbai</h1>
+    <div class="side">
+      <p class="lead">Spaudos galerija-parduotuvė Vilniaus senamiestyje, Rūdninkų g. 20.</p>
+      <a class="btn" href="#/parduotuve"><span>Žiūrėti darbus</span><span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="stack" id="stack" aria-label="Printinė galerija Rūdninkų g. 20">
+      <!-- positions from the Figma collage (desktop) and a taller phone layout (--m*) -->
+      <img class="ly on top" src="assets/hero/hero-1-1600.jpg" srcset="assets/hero/hero-1-800.jpg 800w, assets/hero/hero-1-1600.jpg 1600w" sizes="100vw" alt="Printinė vitrina Rūdninkų gatvėje" fetchpriority="high" style="--x:0%;--y:5.2%;--w:100%;--h:89.7%;--mx:0%;--my:16%;--mw:100%;--mh:52%">
+      <img class="ly" data-src="assets/hero/hero-2" alt="Įėjimas į Printinę, Rūdninkų g. 20" style="--x:4.4%;--y:0%;--w:47.5%;--h:100%;--mx:4%;--my:3%;--mw:64%;--mh:68%">
+      <img class="ly" data-src="assets/hero/hero-3" alt="Galerijos interjeras" style="--x:57.8%;--y:12.3%;--w:35.8%;--h:75.4%;--mx:38%;--my:30%;--mw:58%;--mh:62%">
+      <img class="ly" data-src="assets/hero/hero-4" alt="Darbai ant galerijos sienos" style="--x:0%;--y:5.2%;--w:100%;--h:89.7%;--mx:0%;--my:36%;--mw:100%;--mh:52%">
+      <img class="ly" data-src="assets/hero/hero-5" alt="Printinės galerijos erdvė" style="--x:23.5%;--y:0%;--w:72.9%;--h:86.4%;--mx:6%;--my:10%;--mw:90%;--mh:60%">
+    </figure>
+  </section>
+
+  <section class="about">
+    <h2 class="h2">Spauda, kurią<br>norisi turėti</h2>
+    <div class="txt">
+      <p>Dirbame su fotografais, iliustratoriais ir tapytojais iš Lietuvos. Kiekvienas darbas spausdinamas archyviniu pigmentiniu rašalu ant muziejinės kokybės popieriaus — mažu tiražu, sunumeruotas ir autoriaus pasirašytas.</p>
+      <p>Galerijoje taip pat rasite atvirukų, žurnalų, knygų ir dizaino objektų.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="bar"><span class="meta">Nauji darbai</span><a class="link" href="#/parduotuve">Visi darbai →</a></div>
+    <div class="grid" id="featured"></div>
+  </section>
+
+  <section class="block">
+    <div class="bar"><span class="meta">Instagram</span><a class="link" href="https://www.instagram.com/printine.shop/" target="_blank" rel="noopener">@printine.shop ↗</a></div>
+    <div class="ig" id="ig"></div>
+  </section>
+</main>
+
+<!-- SHOP -->
+<main class="view wrap" id="v-shop">
+  <div class="phead"><h1 class="display">Parduotuvė</h1></div>
+  <div class="bar shopbar"><div class="filters" id="filters" role="group" aria-label="Kategorijos"></div>
+    <div class="right">
+      <div class="dd" id="authDD">
+        <button class="ddbtn" id="authBtn" aria-expanded="false" aria-controls="authPanel"><span id="authLbl">Autorius</span><svg width="9" height="5" viewBox="0 0 9 5" aria-hidden="true"><path d="M.5.5l4 4 4-4" fill="none" stroke="currentColor"/></svg></button>
+        <div class="ddpanel" id="authPanel" role="group" aria-label="Autoriai" hidden>
+          <div id="authList"></div>
+          <div class="ddfoot"><button class="clr" id="authClr">Išvalyti</button><button class="btn" id="authOk"></button></div>
+        </div>
+      </div>
+      <span class="muted meta" id="shopCount"></span>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- CONTACTS -->
+<main class="view wrap" id="v-contact">
+  <section class="contact">
+    <div class="info2">
+      <h1 class="addr">Rūdninkų g. 20,<br>Vilnius</h1>
+      <div class="status"><span class="dot" id="dot"></span><span id="openTxt"></span></div>
+      <div class="rows">
+        <div class="r"><span class="k">Darbo laikas</span><div class="hours" id="hours"></div></div>
+        <div class="r"><span class="k">El. paštas</span><a class="u" href="mailto:labas@printine.lt">labas@printine.lt</a></div>
+        <div class="r"><span class="k">Instagram</span><a class="u" href="https://www.instagram.com/printine.shop/" target="_blank" rel="noopener">@printine.shop ↗</a></div>
+        <div class="r"><span class="k">Žemėlapis</span><a class="u" href="https://maps.google.com/?q=R%C5%ABdnink%C5%B3+g.+20,+Vilnius" target="_blank" rel="noopener">Google Maps ↗</a></div>
+      </div>
+      <p class="note">Šeštadieniais galerija dirba iš anksto susitarus — parašykite el. paštu arba Instagram.</p>
+    </div>
+    <div class="ph">
+      <img src="assets/interior-900.jpg" srcset="assets/interior-900.jpg 675w, assets/interior-1600.jpg 1201w" sizes="(max-width:860px) 45vw, 22vw" alt="Printinė galerijos interjeras" width="1201" height="1600" loading="lazy">
+      <img src="assets/hanging-900.jpg" srcset="assets/hanging-900.jpg 599w, assets/hanging-1600.jpg 1065w" sizes="(max-width:860px) 55vw, 28vw" alt="Kabinami darbai galerijoje" width="1065" height="1600" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<!-- PRODUCT -->
+<main class="view wrap" id="v-product"></main>
+
+<footer class="wrap">
+  <div class="cols">
+    <div><div class="k">Adresas</div>Rūdninkų g. 20, Vilnius</div>
+    <div><div class="k">Darbo laikas</div>II–V 15:00–19:00<br>VI pagal susitarimą</div>
+    <div><div class="k">Puslapiai</div><a class="u" href="#/parduotuve">Parduotuvė</a><br><a class="u" href="#/kontaktai">Kontaktai</a></div>
+    <div><div class="k">Sekite</div><a class="u" href="https://www.instagram.com/printine.shop/" target="_blank" rel="noopener">Instagram ↗</a></div>
+  </div>
+  <img class="logo" src="assets/logo.svg" alt="" width="1860" height="440" loading="lazy">
+  <div class="bottom meta muted"><span>©Fine Print Shop</span><span>printine.lt</span></div>
+</footer>
+
+<div class="buybar" id="buybar"><span class="t" id="buyT"></span><button class="btn" id="buyBtn"><span id="buyL">Į krepšelį</span><span id="buyP"></span></button></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Krepšelis" aria-hidden="true">
+  <div style="display:flex;justify-content:flex-end;margin-bottom:16px"><button class="u" id="cartClose" style="font-size:14px;min-height:40px">Uždaryti</button></div>
+  <h2>Krepšelis</h2>
+  <div id="lines"></div>
+  <div class="sum">
+    <div class="row"><span>Iš viso</span><span id="total">€0</span></div>
+    <button class="btn" id="checkout" style="width:100%;min-height:56px"><span>Apmokėti</span><span aria-hidden="true">→</span></button>
+    <p class="muted" style="font-size:12px;margin-top:10px">Atsiėmimas galerijoje nemokamas · LP Express €3.99</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   DATA — titles from file names; editions, prices, paper are placeholders.
+   sold = parduotų egz. (tracked as people buy), ed = tiražas.
+   ========================================================= */
+const CATS={foto:"Fotografija",ilius:"Iliustracija",tapyba:"Tapyba",kiti:"Kiti produktai"};
+const SIZES=["A4 · 21×30 cm","A3 · 30×42 cm"];
+const TECH="Giclée, pigmentinis rašalas", PAPER="Hahnemühle Photo Rag 308 g";
+const P=[
+  {id:"kestutis-zilionis-welcome-no-1",t:"Welcome Nº1",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:0,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-1",sz:[45,75]},
+  {id:"karolis-01",t:"A Monument to Incompetence",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:7,ar:"1049/1600",img:"karolis-01",sz:[35,55]},
+  {id:"kriste-01",t:"Be pavadinimo Nº1",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:14,ar:"1117/1600",img:"kriste-01",sz:[40,65]},
+  {id:"vincas-01",t:"Be pavadinimo Nº1",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:21,ar:"1200/1600",img:"vincas-01",sz:[45,75]},
+  {id:"auste-01",t:"Nº12",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:5,ar:"1132/1600",img:"auste-01",sz:[35,55]},
+  {id:"pijus-01",t:"Beirut, 2017",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:12,ar:"1600/1067",img:"pijus-01",sz:[45,75]},
+  {id:"kestutis-zilionis-welcome-no-2",t:"Welcome Nº2",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:19,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-2",sz:[45,75]},
+  {id:"karolis-02",t:"Alps",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:3,ar:"1118/1600",img:"karolis-02",sz:[35,55],gal:[["karolis-alps-photo", 1060, 1600]]},
+  {id:"kriste-02",t:"Be pavadinimo Nº2",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:10,ar:"1509/1600",img:"kriste-02",sz:[40,65]},
+  {id:"vincas-02",t:"Be pavadinimo Nº2",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:17,ar:"1200/1600",img:"vincas-02",sz:[45,75]},
+  {id:"auste-02",t:"Nº20",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:1,ar:"1132/1600",img:"auste-02",sz:[35,55]},
+  {id:"playground",t:"Playground žurnalas",a:"Žurnalas",cat:"kiti",kind:"kiti",y:2025,ed:30,sold:8,ar:"1200/1600",img:"playground",sz:[45]},
+  {id:"pijus-02",t:"Gėlių mūza",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:8,ar:"1600/1280",img:"pijus-02",sz:[45,75]},
+  {id:"kestutis-zilionis-welcome-no-3",t:"Welcome Nº3",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:15,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-3",sz:[45,75]},
+  {id:"karolis-03",t:"Stendas",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:22,ar:"1600/1600",img:"karolis-03",sz:[35,55]},
+  {id:"kriste-03",t:"Be pavadinimo Nº3",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:6,ar:"1075/1600",img:"kriste-03",sz:[40,65]},
+  {id:"vincas-03",t:"Be pavadinimo Nº3",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:13,ar:"1600/1067",img:"vincas-03",sz:[45,75]},
+  {id:"auste-03",t:"Nº25",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:20,ar:"1132/1600",img:"auste-03",sz:[35,55]},
+  {id:"pijus-03",t:"Pastel",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:4,ar:"1067/1600",img:"pijus-03",sz:[45,75]},
+  {id:"kestutis-zilionis-welcome-no-4",t:"Welcome Nº4",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:11,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-4",sz:[45,75]},
+  {id:"karolis-04",t:"Struggle IV",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:18,ar:"1577/1600",img:"karolis-04",sz:[35,55]},
+  {id:"kriste-04",t:"Be pavadinimo Nº4",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:2,ar:"1404/1600",img:"kriste-04",sz:[40,65]},
+  {id:"vincas-04",t:"Be pavadinimo Nº4",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:9,ar:"1600/1067",img:"vincas-04",sz:[45,75]},
+  {id:"auste-04",t:"Nº26",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:16,ar:"1132/1600",img:"auste-04",sz:[35,55]},
+  {id:"pijus-04",t:"Rotterdam",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:0,ar:"1456/966",img:"pijus-04",sz:[45,75]},
+  {id:"kestutis-zilionis-welcome-no-5",t:"Welcome Nº5",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:7,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-5",sz:[45,75]},
+  {id:"karolis-05",t:"Struggle VI",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:14,ar:"1600/1600",img:"karolis-05",sz:[35,55]},
+  {id:"kriste-05",t:"Be pavadinimo Nº5",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:21,ar:"1460/1600",img:"kriste-05",sz:[40,65]},
+  {id:"vincas-05",t:"Be pavadinimo Nº5",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:5,ar:"1200/1600",img:"vincas-05",sz:[45,75]},
+  {id:"auste-05",t:"Nº28",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:12,ar:"1132/1600",img:"auste-05",sz:[35,55]},
+  {id:"pijus-05",t:"Nº2",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:19,ar:"1067/1600",img:"pijus-05",sz:[45,75]},
+  {id:"kriste-06",t:"Be pavadinimo Nº6",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:10,ar:"1465/1600",img:"kriste-06",sz:[40,65]},
+  {id:"vincas-06",t:"Be pavadinimo Nº6",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:17,ar:"1200/1600",img:"vincas-06",sz:[45,75]},
+  {id:"auste-06",t:"Nº47",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:1,ar:"1132/1600",img:"auste-06",sz:[35,55]},
+  {id:"vincas-07",t:"Be pavadinimo Nº7",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:15,ar:"1200/1600",img:"vincas-07",sz:[45,75]},
+  {id:"vincas-08",t:"Be pavadinimo Nº8",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:6,ar:"1200/1600",img:"vincas-08",sz:[45,75]},
+  {id:"war",t:"War",a:"Karolis Strautniekas",cat:"ilius",y:2020,ed:100,sold:13,ar:"1600/1395",img:"karolis-09",sz:[35,55],gal:[["karolis-war-photo", 1600, 1098], ["karolis-06", 1600, 1482], ["karolis-07", 1600, 1512], ["karolis-08", 1600, 1521]]},
+  {id:"vincas-09",t:"Be pavadinimo Nº9",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:20,ar:"1200/1600",img:"vincas-09",sz:[45,75]},
+  {id:"karolis-10",t:"Writing Under Threat",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:4,ar:"1600/1162",img:"karolis-10",sz:[35,55]},
+  {id:"vincas-10",t:"Be pavadinimo Nº10",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:11,ar:"1200/1600",img:"vincas-10",sz:[45,75]},
+  {id:"vincas-11",t:"Be pavadinimo Nº11",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:18,ar:"1280/1600",img:"vincas-11",sz:[45,75]},
+  {id:"vincas-12",t:"Be pavadinimo Nº12",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:2,ar:"1201/1600",img:"vincas-12",sz:[45,75]}
+];
+const GIFT={id:"dovanu-kuponas",gift:true,t:"Dovanų kuponas",a:"Pasirinkite sumą",amounts:[20,50,100,150]};
+const GIFT_EVERY=5;               // gift card: 2nd row on the right, then every 5 rows, alternating sides
+
+/* =========================================================
+   INSTAGRAM — shows pinned posts first, then the latest.
+   Instagram can't be read directly from a static page; connect a feed:
+   • IG.feed = a JSON feed URL (e.g. Behold.so "JSON feed", or your own
+     endpoint that proxies the Instagram Graph API /me/media).
+   • IG.pinned = post URLs to always show first (Instagram's API does not
+     reliably say which posts are pinned, so list them here if needed).
+   Until a feed is set, the static images below are shown.
+   ========================================================= */
+const IG={
+  feed:"https://feeds.behold.so/38CuCdquEqLVOrDpr42h",   // Behold JSON feed for @printine.shop
+  pinned:[],
+  count:8,                // desktop shows 4; phones/tablets swipe through all
+  profile:"https://www.instagram.com/printine.shop/",
+  fallback:["assets/ig/post-2.jpg","assets/storefront-1200.jpg","assets/ig/post-3.jpg","assets/ig/post-5.jpg"]
+};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const eur=n=>"€"+(n%1?n.toFixed(2):n);
+const left=p=>p.ed-p.sold;
+const ratio=p=>{const[w,h]=p.ar.split("/").map(Number);return w/h};
+const isWide=p=>ratio(p)>1.05;
+const thumb=p=>`assets/prints/${p.img}-thumb.jpg`;
+const full=p=>`assets/prints/${p.img}.jpg`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2200)}
+
+/* ---------- cards ---------- */
+function card(p){
+  if(p.gift) return `<a class="card gift" href="#/p/${GIFT.id}">
+    <span class="no">&nbsp;</span>
+    <div class="frame"><div class="gcard"><img src="assets/gift-card.svg" alt="Printinė dovanų kuponas" loading="lazy"></div></div>
+    <div class="cap"><span class="t">Dovanų kuponas</span><span class="pr">nuo ${eur(GIFT.amounts[0])}</span><span class="a">Pasirinkite sumą</span></div></a>`;
+  const out=left(p)<=0, min=Math.min(...p.sz);
+  if(p.kind==="kiti") return `<a class="card full" href="#/p/${p.id}">
+    <img class="bgimg" src="${thumb(p)}" alt="${esc(p.t)}" loading="lazy" decoding="async">
+    <span class="no">${String(p.sold).padStart(2,"0")}/${p.ed}</span>
+    <div class="frame"></div>
+    <div class="cap"><span class="t">${esc(p.t)}</span>${out?'<span class="pr">Išparduota</span>':`<span class="pr">${eur(min)}</span>`}<span class="a">${esc(p.a)}</span></div>
+  </a>`;
+  return `<a class="card" href="#/p/${p.id}">
+    <div class="zoom" aria-hidden="true"><img data-src="${full(p)}" alt=""></div>
+    <span class="no" title="Parduota / tiražas">${String(p.sold).padStart(2,"0")}/${p.ed}</span>
+    <div class="frame"><div class="mat${isWide(p)?" w":""}"><img src="${thumb(p)}" alt="${esc(p.t)} — ${esc(p.a)}" loading="lazy" decoding="async"></div></div>
+    <div class="cap"><span class="t">${esc(p.t)}</span>${out?'<span class="pr sold">Išparduota</span>':`<span class="pr">${eur(min)}</span>`}<span class="a">${esc(p.a)}</span></div>
+  </a>`;
+}
+$("#featured").innerHTML=P.filter(p=>left(p)>0&&p.kind!=="kiti").slice(0,4).map(card).join("");
+/* load the sharp image for the hover zoom only when needed */
+document.addEventListener("pointerover",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const z=c.querySelector(".zoom img[data-src]");if(z){z.src=z.dataset.src;z.removeAttribute("data-src")}},{passive:true});
+
+/* ---------- shop ---------- */
+let filter="all"; const authors=new Set();
+const AUTHORS=[...new Set(P.filter(p=>p.kind!=="kiti").map(p=>p.a))].sort((a,b)=>a.localeCompare(b,"lt"));
+const cols=()=>matchMedia("(min-width:1800px)").matches?5:matchMedia("(min-width:1024px)").matches?4:matchMedia("(min-width:640px)").matches?3:2;  // same breakpoints as .grid
+function shopList(){
+  let l=filter==="all"?P.filter(p=>left(p)>0):filter==="archyvas"?P.filter(p=>left(p)<=0):P.filter(p=>p.cat===filter&&left(p)>0);
+  if(authors.size) l=l.filter(p=>authors.has(p.a));
+  return l;
+}
+function withGifts(list){            // 2nd row right → +5 rows left → +5 rows right …
+  const c=cols(), out=list.slice();
+  const every=c<=2?8:GIFT_EVERY;   // phones: 2 columns, so space them further apart
+  for(let k=0;;k++){const row=1+k*every, idx=row*c+(k%2?0:c-1); if(idx>out.length) break; out.splice(idx,0,GIFT)}
+  return out;
+}
+const darbai=n=>`${n} ${n%10===1&&n%100!==11?"darbas":(n%10===0||(n%100>10&&n%100<20))?"darbų":"darbai"}`;
+let lastCols=0;
+function renderShop(){
+  const opts=[["all","Visi"],...Object.entries(CATS).filter(([k])=>P.some(p=>p.cat===k&&left(p)>0)),["archyvas","Archyvas"]];
+  $("#filters").innerHTML=opts.map(([k,l])=>`<button data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join("");
+  let list=shopList(); const n=list.length;
+  if(filter==="all"&&!authors.size) list=withGifts(list);
+  $("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">${filter==="archyvas"?"Išparduotų darbų kol kas nėra.":"Darbų nerasta."}</p>`;
+  $("#shopCount").textContent=darbai(n);
+  $("#authLbl").textContent=authors.size?`Autorius (${authors.size})`:"Autorius";
+  $("#authOk").textContent=`Rodyti ${darbai(n)}`;
+  lastCols=cols();
+}
+function renderAuthors(){
+  const base=filter==="all"?P.filter(p=>left(p)>0):filter==="archyvas"?P.filter(p=>left(p)<=0):P.filter(p=>p.cat===filter&&left(p)>0);
+  $("#authList").innerHTML=AUTHORS.map(a=>`<label><input type="checkbox" value="${esc(a)}" ${authors.has(a)?"checked":""}>${esc(a)}<span class="c">${base.filter(p=>p.a===a).length}</span></label>`).join("");
+}
+const openDD=o=>{$("#authPanel").hidden=!o;$("#authBtn").setAttribute("aria-expanded",o);if(o)renderAuthors()};
+$("#authBtn").onclick=e=>{e.stopPropagation();openDD($("#authPanel").hidden)};
+$("#authList").addEventListener("change",e=>{const v=e.target.value;e.target.checked?authors.add(v):authors.delete(v);renderShop()});
+$("#authClr").onclick=()=>{authors.clear();renderAuthors();renderShop()};
+$("#authOk").onclick=()=>{openDD(false);const g=$("#grid").getBoundingClientRect().top;if(g<0)scrollTo({top:scrollY+g-$("#hdr").offsetHeight-50})};
+document.addEventListener("click",e=>{if(!$("#authPanel").hidden&&!e.target.closest("#authDD"))openDD(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openDD(false)});
+addEventListener("resize",()=>{if($("#v-shop").classList.contains("on")&&cols()!==lastCols)renderShop()});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;renderShop();
+  const g=$("#grid").getBoundingClientRect().top;if(g<0)scrollTo({top:scrollY+g-$("#hdr").offsetHeight-50})});
+
+/* ---------- instagram ---------- */
+function igTiles(items){
+  $("#ig").innerHTML=items.slice(0,IG.count).map(it=>`<a href="${esc(it.href||IG.profile)}" target="_blank" rel="noopener" aria-label="Instagram įrašas">
+    <img src="${esc(it.src)}" alt="${esc(it.alt||"")}" loading="lazy" decoding="async">${it.pinned?'<span class="pin">Prisegta</span>':""}</a>`).join("");
+}
+async function loadIG(){
+  igTiles(IG.fallback.map(src=>({src})));
+  if(!IG.feed) return;
+  try{
+    const r=await fetch(IG.feed,{cache:"no-store"}); if(!r.ok) throw 0;
+    const j=await r.json();
+    const raw=Array.isArray(j)?j:(j.posts||j.data||[]);
+    const posts=raw.map(p=>{
+      const video=/VIDEO/i.test(p.mediaType||p.media_type||"");
+      const src=(p.sizes&&(p.sizes.medium||p.sizes.large||{}).mediaUrl)||(video?(p.thumbnailUrl||p.thumbnail_url):null)||p.mediaUrl||p.media_url||p.thumbnail_url;
+      const href=p.permalink||IG.profile;
+      return {src,href,alt:(p.caption||"").slice(0,120),ts:Date.parse(String(p.timestamp||p.timeStamp||"").replace(/([+-]\d\d)(\d\d)$/,"$1:$2"))||0,
+        pinned:!!(p.isPinned||p.is_pinned||p.pinned)||IG.pinned.includes(href)};
+    }).filter(p=>p.src);
+    posts.sort((a,b)=>(b.pinned-a.pinned)||(b.ts-a.ts));
+    if(posts.length) igTiles(posts);
+  }catch(e){/* keep fallback */}
+}
+loadIG();
+
+/* ---------- hero collage ---------- */
+(function(){
+  const box=$("#stack"); if(!box) return;
+  const L=[...box.querySelectorAll(".ly")]; let i=0, z=L.length, timer=null, visible=true;
+  const STEP=800;                                    // ms between layers
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const load=el=>{ if(!el.dataset.src) return el.decode?el.decode().catch(()=>{}):Promise.resolve();
+    el.srcset=`${el.dataset.src}-800.jpg 800w, ${el.dataset.src}-1600.jpg 1600w`; el.sizes="(max-width:860px) 100vw, 75vw"; el.src=`${el.dataset.src}-1600.jpg`; el.removeAttribute("data-src");
+    return el.decode?el.decode().catch(()=>{}):new Promise(r=>el.onload=r) };
+  L[0].style.zIndex=z;
+  async function next(){
+    const n=(i+1)%L.length, el=L[n];
+    await load(el); load(L[(n+1)%L.length]);         // keep the next one ready
+    L.forEach(x=>x.classList.remove("top"));
+    void el.offsetWidth; el.style.zIndex=++z; el.classList.add("on","top"); i=n;
+  }
+  const run=()=>{ clearInterval(timer); if(!still&&visible&&!document.hidden) timer=setInterval(next,STEP) };
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()}).observe(box);
+  document.addEventListener("visibilitychange",run);
+  load(L[1]); run();
+})();
+
+/* ---------- hours ---------- */
+const HRS=[["I",null],["II",[15,19]],["III",[15,19]],["IV",[15,19]],["V",[15,19]],["VI","s"],["VII",null]];
+(function(){
+  const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Vilnius"})),dow=(d.getDay()+6)%7,h=d.getHours()+d.getMinutes()/60;
+  const txt=x=>x===null?"Uždaryta":x==="s"?"Pagal susitarimą":`${x[0]}:00 — ${x[1]}:00`;
+  $("#hours").innerHTML=HRS.map((r,i)=>`<span class="${i===dow?"today":""}">${r[0]}</span><span class="${i===dow?"today":""}">${txt(r[1])}</span>`).join("");
+  const t=HRS[dow][1],open=Array.isArray(t)&&h>=t[0]&&h<t[1];
+  $("#dot").classList.toggle("on",open);
+  $("#openTxt").textContent=open?`Šiuo metu atidaryta, iki ${t[1]}:00`:"Šiuo metu uždaryta";
+})();
+
+/* ---------- product page ---------- */
+let io;
+function renderProduct(id){
+  const isGift=id===GIFT.id, p=isGift?null:P.find(x=>x.id===id);
+  if(!isGift&&!p){location.hash="#/parduotuve";return false}
+  const opts=isGift?GIFT.amounts.map(a=>[eur(a),a]):p.kind==="kiti"?[["1 vnt.",p.sz[0]]]:SIZES.map((s,i)=>[s,p.sz[i]]);
+  const out=!isGift&&left(p)<=0; let sel=isGift?1:0;
+  const title=isGift?GIFT.t:p.t, by=isGift?"Galioja visiems darbams galerijoje ir internetu, 12 mėnesių.":p.a;
+  const slides=isGift
+    ? `<div class="stage" style="background:var(--ink)"><div class="paper w" style="padding:0"><img src="assets/gift-card.svg" alt="Printinė dovanų kuponas"></div></div>`
+    : p.kind==="kiti" ? `<img class="more" src="${full(p)}" srcset="${thumb(p)} 800w, ${full(p)} 1600w" sizes="(max-width:899px) 100vw, 56vw" alt="${esc(p.t)}">`
+    : `<div class="stage"><div class="paper${isWide(p)?" w":""}"><img src="${full(p)}" srcset="${thumb(p)} 800w, ${full(p)} 1600w" sizes="(max-width:899px) 84vw, 44vw" alt="${esc(p.t)} — ${esc(p.a)}"></div></div>`
+      + (p.gal||[]).map(([f,w,h])=>`<img class="more" src="assets/prints/${f}.jpg" width="${w}" height="${h}" alt="${esc(p.t)} — detalė" loading="lazy" decoding="async">`).join("");
+  const n=isGift?1:1+(p.gal||[]).length;
+  $("#v-product").innerHTML=`
+    <nav class="crumbs" aria-label="Kelias"><a href="#/parduotuve">Parduotuvė</a><span>/</span><span>${isGift?"Dovanų kuponai":CATS[p.cat]}</span></nav>
+    <div class="pd">
+      <div class="galwrap"><div class="gal" id="gal">${slides}</div>${n>1?`<span class="counter" id="ctr">1 / ${n}</span>`:""}</div>
+      <div class="info">
+        <h1>${esc(title)}</h1>
+        <div class="by">${esc(by)}</div>
+        <div class="sizes" role="radiogroup" aria-label="${isGift?"Suma":"Dydis"}">${opts.map((s,i)=>`<button role="radio" data-i="${i}" aria-checked="${i===sel}" ${out?"disabled":""}><span class="radio"></span>${s[0]}${isGift?"":`<span class="p">${eur(s[1])}</span>`}</button>`).join("")}</div>
+        <button class="btn add" id="addBtn" ${out?"disabled":""}><span>${out?"Išparduota":"Į krepšelį"}</span><span id="addPrice">${out?"":eur(opts[sel][1])}</span></button>
+        ${isGift||p.kind==="kiti"?"":`<dl class="specs">
+          <dt>Technika</dt><dd>${TECH}</dd>
+          <dt>Popierius</dt><dd>${PAPER}</dd>
+          <dt>Tiražas</dt><dd>${p.ed} egz.${out?" · išparduota":` · liko ${left(p)}`}</dd>
+          <dt>Metai</dt><dd>${p.y}</dd>
+        </dl>`}
+        <p class="note">${p&&p.kind==="kiti"?"Pristatymas LP Express 2–4 d. d. arba nemokamas atsiėmimas galerijoje.":isGift?"Kuponą atsiųsime el. paštu iškart po apmokėjimo. Taip pat galima įsigyti galerijoje.":"Pasirašytas, sunumeruotas, su autentiškumo sertifikatu. Pristatymas LP Express 2–4 d. d. arba nemokamas atsiėmimas galerijoje."}</p>
+      </div>
+    </div>`;
+  const pick=i=>{sel=i;document.querySelectorAll(".sizes button").forEach((x,k)=>x.setAttribute("aria-checked",k===i));
+    $("#addPrice").textContent=eur(opts[i][1]);$("#buyP").textContent=eur(opts[i][1]);$("#buyT").textContent=`${title} · ${opts[i][0]}`};
+  document.querySelectorAll(".sizes button").forEach((b,i)=>b.onclick=()=>pick(i));
+  const add=()=>addToCart(isGift?{id:GIFT.id,t:GIFT.t,a:"Printinė",size:opts[sel][0],price:opts[sel][1],gift:true}:{id:p.id,t:p.t,a:p.a,size:opts[sel][0],price:opts[sel][1]});
+  $("#addBtn").onclick=add;
+  $("#buyBtn").onclick=add; $("#buyBtn").disabled=out; $("#buyL").textContent=out?"Išparduota":"Į krepšelį";
+  pick(sel);
+  // gallery counter (mobile carousel)
+  const gal=$("#gal"),ctr=$("#ctr");
+  if(ctr) gal.addEventListener("scroll",()=>{ctr.textContent=`${Math.round(gal.scrollLeft/gal.clientWidth)+1} / ${n}`},{passive:true});
+  // show the fixed buy bar on phones only while the inline button is off screen
+  if(io) io.disconnect();
+  io=new IntersectionObserver(([e])=>document.body.classList.toggle("buy-on",!e.isIntersecting&&!out),{rootMargin:"0px 0px -20px 0px"});
+  io.observe($("#addBtn"));
+  document.title=`${title} — Printinė`;
+  return true;
+}
+
+/* ---------- cart ---------- */
+let cart=[];try{cart=JSON.parse(localStorage.getItem("printine-cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("printine-cart",JSON.stringify(cart))}catch(e){}};
+function addToCart(it){const ex=cart.find(x=>x.id===it.id&&x.size===it.size);ex?ex.q++:cart.push({...it,q:1});save();renderCart(true);toast(`Pridėta į krepšelį: ${it.t}`)}
+function renderCart(bump){
+  const n=cart.reduce((a,b)=>a+b.q,0),sum=cart.reduce((a,b)=>a+b.q*b.price,0),dot=$("#cartN");
+  dot.textContent=n||"";dot.classList.toggle("has",n>0);$("#cartBtn").setAttribute("aria-label",`Krepšelis, ${n} prek.`);
+  if(bump){dot.classList.add("bump");setTimeout(()=>dot.classList.remove("bump"),220)}
+  $("#lines").innerHTML=n?cart.map((it,i)=>{const p=P.find(x=>x.id===it.id);return `<div class="line">
+    <div class="th${it.gift?" g":""}">${p?`<img src="${thumb(p)}" alt="">`:`<img src="assets/gift-card.svg" alt="" style="background:#fff">`}</div>
+    <div><div>${esc(it.t)}</div><div class="muted">${esc(it.size)}</div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Mažiau">−</button>${it.q}<button data-q="${i}" data-d="1" aria-label="Daugiau">+</button></div></div>
+    <div>${eur(it.q*it.price)}</div></div>`}).join(""):`<p class="muted" style="border-top:1px solid var(--line);padding-top:14px">Krepšelis tuščias.</p>`;
+  $("#total").textContent=eur(sum);$("#checkout").disabled=!n;
+}
+$("#lines").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const it=cart[+b.dataset.q];it.q+=+b.dataset.d;if(it.q<=0)cart.splice(+b.dataset.q,1);save();renderCart()});
+const openCart=o=>{document.body.classList.toggle("cart-open",o);$("#drawer").setAttribute("aria-hidden",!o)};
+$("#cartBtn").onclick=()=>openCart(true);$("#cartClose").onclick=()=>openCart(false);$("#scrim").onclick=()=>openCart(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
+$("#checkout").onclick=()=>toast("Prototipas: čia bus apmokėjimas");
+
+/* ---------- header height → sticky offsets ---------- */
+const setHH=()=>document.documentElement.style.setProperty("--hh",$("#hdr").offsetHeight+"px");
+addEventListener("resize",setHH);setHH();
+
+/* ---------- routing: #/  #/parduotuve  #/kontaktai  #/p/:id ---------- */
+const VIEWS={"":["v-home","Printinė — Fine Print Shop"],"parduotuve":["v-shop","Parduotuvė — Printinė"],"kontaktai":["v-contact","Kontaktai — Printinė"]};
+function route(){
+  const h=location.hash.replace(/^#\/?/,""),m=h.match(/^p\/(.+)$/);
+  let v="v-product";
+  if(m){ if(!renderProduct(decodeURIComponent(m[1]))) return; }
+  else{const r=VIEWS[h]||VIEWS[""];v=r[0];document.title=r[1];if(v==="v-shop")renderShop()}
+  document.body.classList.toggle("on-product",!!m); if(!m){document.body.classList.remove("buy-on");if(io)io.disconnect()}
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id===v));
+  document.querySelectorAll("[data-nav]").forEach(a=>{const on=(m?"parduotuve":h)===a.dataset.nav;on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  openCart(false);window.scrollTo(0,0);setHH();
+}
+addEventListener("hashchange",route);
+renderCart();route();
+</script>
+</body>
+</html>
