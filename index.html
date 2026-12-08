@@ -434,7 +434,7 @@ body.on-product.buy-on .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 const CATS={foto:"Fotografija",ilius:"Iliustracija",tapyba:"Tapyba",kiti:"Kiti produktai"};
 const SIZES=["A4 · 21×30 cm","A3 · 30×42 cm"];
 const TECH="Giclée, pigmentinis rašalas", PAPER="Hahnemühle Photo Rag 308 g";
-const P=[
+let P=[
   {id:"kestutis-zilionis-welcome-no-1",t:"Welcome Nº1",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:0,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-1",sz:[45,75]},
   {id:"karolis-01",t:"A Monument to Incompetence",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:7,ar:"1049/1600",img:"karolis-01",sz:[35,55]},
   {id:"kriste-01",t:"Be pavadinimo Nº1",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:14,ar:"1117/1600",img:"kriste-01",sz:[40,65]},
@@ -479,7 +479,8 @@ const P=[
   {id:"vincas-12",t:"Be pavadinimo Nº12",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:2,ar:"1201/1600",img:"vincas-12",sz:[45,75]}
 ];
 const GIFT={id:"dovanu-kuponas",gift:true,t:"Dovanų kuponas",a:"Pasirinkite sumą",amounts:[20,50,100,150]};
-const GIFT_EVERY=5;               // gift card: 2nd row on the right, then every 5 rows, alternating sides
+let GIFT_ON=true;                 // switched off when Shopify has no gift-card product
+const GIFT_EVERY=5;              // gift card: 2nd row on the right, then every 5 rows, alternating sides
 
 /* =========================================================
    INSTAGRAM — shows pinned posts first, then the latest.
@@ -504,8 +505,10 @@ const eur=n=>"€"+(n%1?n.toFixed(2):n);
 const left=p=>p.ed-p.sold;
 const ratio=p=>{const[w,h]=p.ar.split("/").map(Number);return w/h};
 const isWide=p=>ratio(p)>1.05;
-const thumb=p=>`assets/prints/${p.img}-thumb.jpg`;
-const full=p=>`assets/prints/${p.img}.jpg`;
+const cdn=(u,w)=>{try{const x=new URL(u);x.searchParams.set("width",w);return x.href}catch(e){return u}};
+const thumb=p=>p.src?cdn(p.src,800):`assets/prints/${p.img}-thumb.jpg`;
+const full=p=>p.src?cdn(p.src,1600):`assets/prints/${p.img}.jpg`;
+const galSrc=f=>/^https?:/.test(f)?cdn(f,1600):`assets/prints/${f}.jpg`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2200)}
 
@@ -543,6 +546,7 @@ function shopList(){
   return l;
 }
 function withGifts(list){            // 2nd row right → +5 rows left → +5 rows right …
+  if(!GIFT_ON) return list;
   const c=cols(), out=list.slice();
   const every=c<=2?8:GIFT_EVERY;   // phones: 2 columns, so space them further apart
   for(let k=0;;k++){const row=1+k*every, idx=row*c+(k%2?0:c-1); if(idx>out.length) break; out.splice(idx,0,GIFT)}
@@ -637,7 +641,7 @@ const HRS=[["I",null],["II",[15,19]],["III",[15,19]],["IV",[15,19]],["V",[15,19]
 /* ---------- product page ---------- */
 let io;
 function renderProduct(id){
-  const isGift=id===GIFT.id, p=isGift?null:P.find(x=>x.id===id);
+  const isGift=id===GIFT.id&&GIFT_ON, p=isGift?null:P.find(x=>x.id===id);
   if(!isGift&&!p){location.hash="#/parduotuve";return false}
   const opts=isGift?GIFT.amounts.map(a=>[eur(a),a]):p.kind==="kiti"?[["1 vnt.",p.sz[0]]]:SIZES.map((s,i)=>[s,p.sz[i]]);
   const out=!isGift&&left(p)<=0; let sel=isGift?1:0;
@@ -646,7 +650,7 @@ function renderProduct(id){
     ? `<div class="stage" style="background:var(--ink)"><div class="paper w" style="padding:0"><img src="assets/gift-card.svg" alt="Printinė dovanų kuponas"></div></div>`
     : p.kind==="kiti" ? `<img class="more" src="${full(p)}" srcset="${thumb(p)} 800w, ${full(p)} 1600w" sizes="(max-width:899px) 100vw, 56vw" alt="${esc(p.t)}">`
     : `<div class="stage"><div class="paper${isWide(p)?" w":""}"><img src="${full(p)}" srcset="${thumb(p)} 800w, ${full(p)} 1600w" sizes="(max-width:899px) 84vw, 44vw" alt="${esc(p.t)} — ${esc(p.a)}"></div></div>`
-      + (p.gal||[]).map(([f,w,h])=>`<img class="more" src="assets/prints/${f}.jpg" width="${w}" height="${h}" alt="${esc(p.t)} — detalė" loading="lazy" decoding="async">`).join("");
+      + (p.gal||[]).map(([f,w,h])=>`<img class="more" src="${galSrc(f)}" width="${w}" height="${h}" alt="${esc(p.t)} — detalė" loading="lazy" decoding="async">`).join("");
   const n=isGift?1:1+(p.gal||[]).length;
   $("#v-product").innerHTML=`
     <nav class="crumbs" aria-label="Kelias"><a href="#/parduotuve">Parduotuvė</a><span>/</span><span>${isGift?"Dovanų kuponai":CATS[p.cat]}</span></nav>
@@ -655,7 +659,7 @@ function renderProduct(id){
       <div class="info">
         <h1>${esc(title)}</h1>
         <div class="by">${esc(by)}</div>
-        <div class="sizes" role="radiogroup" aria-label="${isGift?"Suma":"Dydis"}">${opts.map((s,i)=>`<button role="radio" data-i="${i}" aria-checked="${i===sel}" ${out?"disabled":""}><span class="radio"></span>${s[0]}${isGift?"":`<span class="p">${eur(s[1])}</span>`}</button>`).join("")}</div>
+        <div class="sizes" role="radiogroup" aria-label="${isGift?"Suma":"Dydis"}">${opts.map((s,i)=>`<button role="radio" data-i="${i}" aria-checked="${i===sel}" ${out||(p&&p.av&&p.av[i]===false)?"disabled":""}><span class="radio"></span>${s[0]}${isGift?"":`<span class="p">${eur(s[1])}</span>`}</button>`).join("")}</div>
         <button class="btn add" id="addBtn" ${out?"disabled":""}><span>${out?"Išparduota":"Į krepšelį"}</span><span id="addPrice">${out?"":eur(opts[sel][1])}</span></button>
         ${isGift||p.kind==="kiti"?"":`<dl class="specs">
           <dt>Technika</dt><dd>${TECH}</dd>
@@ -669,7 +673,7 @@ function renderProduct(id){
   const pick=i=>{sel=i;document.querySelectorAll(".sizes button").forEach((x,k)=>x.setAttribute("aria-checked",k===i));
     $("#addPrice").textContent=eur(opts[i][1]);$("#buyP").textContent=eur(opts[i][1]);$("#buyT").textContent=`${title} · ${opts[i][0]}`};
   document.querySelectorAll(".sizes button").forEach((b,i)=>b.onclick=()=>pick(i));
-  const add=()=>addToCart(isGift?{id:GIFT.id,t:GIFT.t,a:"Printinė",size:opts[sel][0],price:opts[sel][1],gift:true}:{id:p.id,t:p.t,a:p.a,size:opts[sel][0],price:opts[sel][1]});
+  const add=()=>addToCart(isGift?{id:GIFT.id,t:GIFT.t,a:"Printinė",size:opts[sel][0],price:opts[sel][1],gift:true}:{id:p.id,t:p.t,a:p.a,size:opts[sel][0],price:opts[sel][1],vid:(p.vids||[])[sel]});
   $("#addBtn").onclick=add;
   $("#buyBtn").onclick=add; $("#buyBtn").disabled=out; $("#buyL").textContent=out?"Išparduota":"Į krepšelį";
   pick(sel);
@@ -702,7 +706,58 @@ $("#lines").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if
 const openCart=o=>{document.body.classList.toggle("cart-open",o);$("#drawer").setAttribute("aria-hidden",!o)};
 $("#cartBtn").onclick=()=>openCart(true);$("#cartClose").onclick=()=>openCart(false);$("#scrim").onclick=()=>openCart(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
-$("#checkout").onclick=()=>toast("Prototipas: čia bus apmokėjimas");
+/* ---------- Shopify: products + checkout ----------
+   Products, prices and stock come from the Shopify admin (Storefront API).
+   The token below is Shopify's PUBLIC storefront token: read-only, meant for websites.
+   Tags used in Shopify: fotografija / iliustracija / tapyba / kiti-produktai, tirazas-30 (edition size). */
+const SHOP={domain:"printine-znbt9xzh.myshopify.com",token:"571ec29d296aa6821a6270c7ca31804f",api:"2025-10"};
+const CAT_TAG={fotografija:"foto",iliustracija:"ilius",tapyba:"tapyba","kiti-produktai":"kiti"};
+async function sf(query,variables){
+  const r=await fetch(`https://${SHOP.domain}/api/${SHOP.api}/graphql.json`,{method:"POST",
+    headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":SHOP.token},body:JSON.stringify({query,variables})});
+  const j=await r.json(); if(j.errors) throw new Error(j.errors[0].message); return j.data;
+}
+async function loadShop(){
+  const d=await sf(`query @inContext(country: LT, language: LT){ products(first:250, sortKey:CREATED_AT){ nodes{
+    handle title vendor tags isGiftCard
+    images(first:10){ nodes{ url width height } }
+    variants(first:10){ nodes{ id title availableForSale quantityAvailable price{ amount } } } } } }`);
+  const local=Object.fromEntries(P.map(p=>[p.id,p]));
+  const items=d.products.nodes.filter(n=>!n.isGiftCard).map(n=>{
+    const tags=n.tags.map(t=>t.toLowerCase()), L=local[n.handle]||{};
+    const cat=Object.keys(CAT_TAG).find(t=>tags.includes(t)), ed=+((tags.find(t=>/^tirazas-\d+$/.test(t))||"").split("-")[1]||L.ed||30);
+    const v=n.variants.nodes, stock=v.reduce((a,x)=>a+Math.max(0,x.quantityAvailable||0),0);
+    const img=n.images.nodes[0]||{};
+    const it={...L,id:n.handle,t:n.title,a:n.vendor,cat:cat?CAT_TAG[cat]:(L.cat||"foto"),ed,sold:Math.max(0,ed-Math.min(ed,stock)),
+      sz:v.map(x=>+x.price.amount),vids:v.map(x=>x.id),av:v.map(x=>x.availableForSale),y:L.y||new Date().getFullYear()};
+    if(it.cat==="kiti") it.kind="kiti";
+    if(!L.img){ it.src=img.url; it.ar=`${img.width||1200}/${img.height||1600}`;
+      it.gal=n.images.nodes.slice(1).map(x=>[x.url,x.width,x.height]); }
+    if(!v.some(x=>x.availableForSale)) it.sold=ed;          // sold out in Shopify → archive
+    return it;
+  });
+  const order=Object.keys(local);                            // keep the hand-made order, new products after
+  items.sort((a,b)=>((order.indexOf(a.id)+1)||1e4)-((order.indexOf(b.id)+1)||1e4));
+  if(items.length) P=items;
+  GIFT_ON=d.products.nodes.some(n=>n.isGiftCard);
+  cart=cart.filter(it=>it.gift?GIFT_ON:P.some(p=>p.id===it.id)).map(it=>{const p=P.find(x=>x.id===it.id);
+    if(p&&!it.gift){const i=SIZES.indexOf(it.size);const k=i<0?0:i;it.vid=p.vids[k];it.price=p.sz[k]??it.price}return it});
+  save(); renderCart();
+  $("#featured").innerHTML=P.filter(p=>left(p)>0&&p.kind!=="kiti").slice(0,4).map(card).join("");
+  const h=location.hash.replace(/^#\/?/,""),m=h.match(/^p\/(.+)$/);   // re-render in place, no scroll jump
+  if(m) renderProduct(decodeURIComponent(m[1])); else if(h==="parduotuve") renderShop();
+}
+$("#checkout").onclick=async()=>{
+  const lines=cart.filter(it=>it.vid).map(it=>({merchandiseId:it.vid,quantity:it.q}));
+  if(!lines.length){toast("Nepavyko pradėti apmokėjimo. Pabandykite dar kartą.");return}
+  const b=$("#checkout"); b.disabled=true;
+  try{
+    const d=await sf(`mutation($lines:[CartLineInput!]!) @inContext(country: LT, language: LT){
+      cartCreate(input:{lines:$lines, buyerIdentity:{countryCode:LT}}){ cart{ checkoutUrl } userErrors{ message } } }`,{lines});
+    const r=d.cartCreate; if(r.userErrors.length) throw new Error(r.userErrors[0].message);
+    location.href=r.cart.checkoutUrl;
+  }catch(e){ toast("Nepavyko pradėti apmokėjimo: "+e.message); b.disabled=false }
+};
 
 /* ---------- header height → sticky offsets ---------- */
 const setHH=()=>document.documentElement.style.setProperty("--hh",$("#hdr").offsetHeight+"px");
@@ -722,6 +777,7 @@ function route(){
 }
 addEventListener("hashchange",route);
 renderCart();route();
+loadShop().catch(e=>console.warn("Shopify:",e.message));   // static list stays if Shopify is unreachable
 </script>
 </body>
 </html>
