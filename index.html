@@ -273,6 +273,24 @@ h1,h2{font-family:"Helvetica Neue Medium","HelveticaNeue-Medium",var(--f);font-w
 .hours span.today{color:var(--ink)}
 @media (max-width:860px){.contact .info2,.contact .ph{grid-column:1/-1}}
 
+/* ---------- legal / info pages ---------- */
+.legal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.legal .toc{grid-column:1/4;position:sticky;top:96px;align-self:start;font-size:14px;line-height:1.9}
+.legal .toc a{display:block;color:var(--muted)}.legal .toc a:hover{color:var(--ink)}
+.legal .body{grid-column:5/12;max-width:68ch;font-size:16px;line-height:1.6}
+.legal h2{font-size:clamp(22px,2vw,28px);line-height:1.15;margin:clamp(40px,4vw,56px) 0 14px;padding-top:14px;border-top:1px solid var(--rule);scroll-margin-top:96px}
+.legal h2:first-child{margin-top:0}
+.legal h3{font-size:16px;margin:24px 0 6px}
+.legal p,.legal ul,.legal ol{margin:0 0 12px}
+.legal ul,.legal ol{padding-left:1.2em}.legal li{margin-bottom:6px}
+.legal .k{color:var(--muted)}
+.legal table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:14px}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.legal th{font-weight:500;color:var(--muted);border-bottom-color:var(--rule)}
+.legal .form{border:1px solid var(--rule);padding:16px 18px;font-size:14px;line-height:1.9}
+.legal .upd{margin-top:40px;font-size:14px;color:var(--muted)}
+.legal .fill{background:#fff3c4;padding:0 3px}
+@media (max-width:860px){.legal .toc{display:none}.legal .body{grid-column:1/-1}.legal table{font-size:13px}}
 /* ---------- footer ---------- */
 footer{margin-top:clamp(72px,10vw,140px);padding-top:28px;padding-bottom:max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
 footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);font-size:14px;line-height:1.55}
@@ -397,6 +415,99 @@ body.on-product.buy-on .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
   </section>
 </main>
 
+<!-- SHIPPING & RETURNS -->
+<main class="view wrap" id="v-ship">
+  <div class="phead"><h1 class="display">Pristatymas ir grąžinimas</h1></div>
+  <section class="legal">
+    <nav class="toc" aria-label="Turinys"><a href="#/pristatymas" data-to="s-pristatymas">Pristatymas</a><a href="#/pristatymas" data-to="s-atsiemimas">Atsiėmimas galerijoje</a><a href="#/pristatymas" data-to="s-grazinimas">Grąžinimas</a><a href="#/pristatymas" data-to="s-brokas">Pažeista prekė</a><a href="#/pristatymas" data-to="s-forma">Atsisakymo forma</a></nav>
+    <div class="body">
+      <h2 id="s-pristatymas">Pristatymas</h2>
+      <p>Užsakymus išsiunčiame per 1–3 darbo dienas nuo apmokėjimo. Išsiuntę atsiųsime el. laišką su siuntos sekimo nuoroda.</p>
+      <table>
+        <tr><th>Būdas</th><th>Kur</th><th>Pristatymo laikas</th></tr>
+        <tr><td>LP Express paštomatas ar kurjeris</td><td>Lietuva</td><td>2–4 darbo dienos</td></tr>
+        <tr><td>Atsiėmimas galerijoje</td><td>Rūdninkų g. 20, Vilnius</td><td>nemokamai, kai užsakymas paruoštas</td></tr>
+      </table>
+      <p>Pristatymo kaina apskaičiuojama ir parodoma apmokėjimo metu, prieš jums patvirtinant užsakymą.</p>
+      <p>Atspaudus siunčiame apsaugotus standžiame voke arba tūtoje, kad nesusilankstytų. Atsiimdami siuntą patikrinkite pakuotę – jei ji pažeista, pažymėkite tai kurjeriui arba per 48 val. parašykite mums.</p>
+      <p>Pristatymo terminai yra orientaciniai: per šventes ar dėl kurjerių tarnybų darbo siunta gali užtrukti ilgiau.</p>
+
+      <h2 id="s-atsiemimas">Atsiėmimas galerijoje</h2>
+      <p>Apmokėjimo metu pasirinkite atsiėmimą galerijoje. Kai užsakymas bus paruoštas, parašysime el. paštu. Užsakymą galite atsiimti galerijos darbo valandomis (II–V 15:00–19:00, šeštadieniais – susitarus) adresu Rūdninkų g. 20, Vilnius.</p>
+
+      <h2 id="s-grazinimas">Grąžinimas ir sutarties atsisakymas</h2>
+      <p>Per 14 dienų nuo prekės gavimo galite atsisakyti pirkimo nenurodydami priežasties.</p>
+      <h3>Kaip tai padaryti</h3>
+      <ol>
+        <li>Per 14 dienų parašykite mums <a class="u" href="mailto:labas@printine.lt">labas@printine.lt</a>: nurodykite užsakymo numerį ir kad atsisakote pirkimo. Galite naudoti žemiau pateiktą formą, bet tai neprivaloma.</li>
+        <li>Per 14 dienų nuo pranešimo grąžinkite prekę: atneškite į galeriją arba išsiųskite mūsų nurodytu adresu.</li>
+        <li>Prekė turi būti nepažeista, originalioje arba ją tinkamai apsaugančioje pakuotėje. Atspaudai neturi būti įrėminti, sulankstyti ar kitaip sugadinti.</li>
+      </ol>
+      <p><b>Pinigų grąžinimas.</b> Pinigus, įskaitant pigiausio siūlyto pristatymo kainą, grąžiname per 14 dienų nuo pranešimo gavimo tuo pačiu mokėjimo būdu. Galime palaukti, kol gausime prekę arba jos išsiuntimo įrodymą.</p>
+      <p><b>Grąžinimo išlaidos.</b> Prekės grąžinimo siuntimo išlaidas apmoka pirkėjas. Atnešti prekę į galeriją galite nemokamai.</p>
+      <p><b>Dovanų kuponai.</b> Atsisakyti dovanų kupono galite per 14 dienų, kol kuponas nepanaudotas.</p>
+
+      <h2 id="s-brokas">Pažeista ar brokuota prekė</h2>
+      <p>Jei prekė atvyko pažeista ar su defektu, per 14 dienų parašykite <a class="u" href="mailto:labas@printine.lt">labas@printine.lt</a> ir pridėkite nuotraukas. Prekę pakeisime arba grąžinsime pinigus, o visas siuntimo išlaidas apmokėsime mes. Į pretenzijas atsakome per 14 dienų.</p>
+      <p>Nepavykus susitarti, galite kreiptis į Valstybinę vartotojų teisių apsaugos tarnybą (Vilniaus g. 25, 01402 Vilnius, <a class="u" href="https://www.vvtat.lt" target="_blank" rel="noopener">vvtat.lt ↗</a>).</p>
+
+      <h2 id="s-forma">Sutarties atsisakymo forma</h2>
+      <div class="form">
+        Kam: <span class="fill">[Pardavėjo pavadinimas]</span>, įmonės kodas <span class="fill">[kodas]</span>, <span class="fill">[registracijos adresas]</span>, labas@printine.lt<br>
+        Pranešu, kad atsisakau šios pirkimo–pardavimo sutarties.<br>
+        Užsakymo numeris: ____________<br>
+        Užsakymo / prekės gavimo data: ____________<br>
+        Prekė(-s): ____________<br>
+        Vardas, pavardė: ____________<br>
+        Adresas: ____________<br>
+        Data: ____________ Parašas (jei forma popierinė): ____________
+      </div>
+      <p class="upd">Pardavėjas: <span class="fill">[Pardavėjo pavadinimas]</span>, įmonės kodas <span class="fill">[kodas]</span>, <span class="fill">[registracijos adresas]</span>. Kontaktai: <a class="u" href="mailto:labas@printine.lt">labas@printine.lt</a>. Atnaujinta 2026-12-08.</p>
+    </div>
+  </section>
+</main>
+
+<!-- PRIVACY -->
+<main class="view wrap" id="v-privacy">
+  <div class="phead"><h1 class="display">Privatumo politika</h1></div>
+  <section class="legal">
+    <nav class="toc" aria-label="Turinys"><a href="#/privatumas" data-to="p-valdytojas">Duomenų valdytojas</a><a href="#/privatumas" data-to="p-duomenys">Kokius duomenis tvarkome</a><a href="#/privatumas" data-to="p-gavejai">Kam perduodame</a><a href="#/privatumas" data-to="p-slapukai">Slapukai</a><a href="#/privatumas" data-to="p-teises">Jūsų teisės</a></nav>
+    <div class="body">
+      <h2 id="p-valdytojas">Duomenų valdytojas</h2>
+      <p><span class="fill">[Pardavėjo pavadinimas]</span>, įmonės kodas <span class="fill">[kodas]</span>, <span class="fill">[registracijos adresas]</span> (toliau – Printinė). Klausimais dėl asmens duomenų rašykite <a class="u" href="mailto:labas@printine.lt">labas@printine.lt</a>.</p>
+
+      <h2 id="p-duomenys">Kokius duomenis tvarkome ir kodėl</h2>
+      <table>
+        <tr><th>Tikslas</th><th>Duomenys</th><th>Pagrindas</th><th>Kiek saugome</th></tr>
+        <tr><td>Užsakymų vykdymas ir pristatymas</td><td>vardas, pavardė, el. paštas, telefonas, adresas ar paštomatas, užsakymo informacija</td><td>sutarties vykdymas</td><td>10 m. (apskaitos dokumentai)</td></tr>
+        <tr><td>Apskaita ir mokesčiai</td><td>sąskaitos, mokėjimų informacija</td><td>teisinė prievolė</td><td>10 m.</td></tr>
+        <tr><td>Klientų aptarnavimas</td><td>susirašinėjimas</td><td>teisėtas interesas</td><td>2 m. po paskutinio kontakto</td></tr>
+        <tr><td>Naujienlaiškis (jei užsisakote)</td><td>el. paštas</td><td>sutikimas</td><td>kol atsisakysite</td></tr>
+      </table>
+      <p>Banko kortelių duomenų nematome ir nesaugome – mokėjimus saugiai apdoroja Shopify Payments.</p>
+
+      <h2 id="p-gavejai">Kam perduodame duomenis</h2>
+      <ul>
+        <li>Shopify International Ltd. (Airija) – el. parduotuvės platforma, apmokėjimas ir užsakymų valdymas;</li>
+        <li>LP Express (AB Lietuvos paštas) – siuntų pristatymas;</li>
+        <li><span class="fill">[buhalteris / apskaitos įmonė]</span> – apskaita;</li>
+        <li>valstybės institucijoms – kai to reikalauja įstatymai.</li>
+      </ul>
+      <p>Kai kurie paslaugų teikėjai duomenis gali tvarkyti ir už ES ribų (pvz., JAV). Tokiu atveju taikomos ES standartinės sutarčių sąlygos ar kitos BDAR numatytos apsaugos priemonės.</p>
+
+      <h2 id="p-slapukai">Slapukai ir naršyklės atmintis</h2>
+      <p>Svetainė jūsų naršyklėje įsimena krepšelio turinį, kad jis neišnyktų perkraunant puslapį. Apmokėjimo metu Shopify naudoja būtinuosius slapukus, be kurių užsakymo pateikti nepavyktų.</p>
+      <p>Šiuo metu nenaudojame reklamos ar statistikos slapukų. Jei pradėsime juos naudoti, prieš tai paprašysime jūsų sutikimo ir atnaujinsime šią politiką.</p>
+      <p>Instagram nuotraukos pradžios puslapyje rodomos per Behold paslaugą, todėl jų serveriai mato jūsų IP adresą, kaip ir įkeliant bet kurį paveikslėlį internete.</p>
+
+      <h2 id="p-teises">Jūsų teisės</h2>
+      <p>Turite teisę susipažinti su savo duomenimis, juos ištaisyti, ištrinti, apriboti jų tvarkymą, nesutikti su tvarkymu, gauti duomenis perkeliamu formatu ir bet kada atšaukti duotą sutikimą. Rašykite <a class="u" href="mailto:labas@printine.lt">labas@printine.lt</a> – atsakysime per 30 dienų.</p>
+      <p>Jei manote, kad jūsų duomenys tvarkomi neteisėtai, galite kreiptis į Valstybinę duomenų apsaugos inspekciją (<a class="u" href="https://vdai.lrv.lt" target="_blank" rel="noopener">vdai.lrv.lt ↗</a>).</p>
+      <p class="upd">Politiką galime atnaujinti; aktuali versija visada skelbiama šiame puslapyje. Atnaujinta 2026-12-08.</p>
+    </div>
+  </section>
+</main>
+
 <!-- PRODUCT -->
 <main class="view wrap" id="v-product"></main>
 
@@ -404,7 +515,7 @@ body.on-product.buy-on .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
   <div class="cols">
     <div><div class="k">Adresas</div>Rūdninkų g. 20, Vilnius</div>
     <div><div class="k">Darbo laikas</div>II–V 15:00–19:00<br>VI pagal susitarimą</div>
-    <div><div class="k">Puslapiai</div><a class="u" href="#/parduotuve">Parduotuvė</a><br><a class="u" href="#/kontaktai">Kontaktai</a></div>
+    <div><div class="k">Puslapiai</div><a class="u" href="#/parduotuve">Parduotuvė</a><br><a class="u" href="#/kontaktai">Kontaktai</a><br><a class="u" href="#/pristatymas">Pristatymas ir grąžinimas</a><br><a class="u" href="#/privatumas">Privatumo politika</a></div>
     <div><div class="k">Sekite</div><a class="u" href="https://www.instagram.com/printine.shop/" target="_blank" rel="noopener">Instagram ↗</a></div>
   </div>
   <img class="logo" src="assets/logo.svg" alt="" width="1860" height="440" loading="lazy">
@@ -764,7 +875,8 @@ const setHH=()=>document.documentElement.style.setProperty("--hh",$("#hdr").offs
 addEventListener("resize",setHH);setHH();
 
 /* ---------- routing: #/  #/parduotuve  #/kontaktai  #/p/:id ---------- */
-const VIEWS={"":["v-home","Printinė — Fine Print Shop"],"parduotuve":["v-shop","Parduotuvė — Printinė"],"kontaktai":["v-contact","Kontaktai — Printinė"]};
+const VIEWS={"":["v-home","Printinė — Fine Print Shop"],"parduotuve":["v-shop","Parduotuvė — Printinė"],"kontaktai":["v-contact","Kontaktai — Printinė"],"pristatymas":["v-ship","Pristatymas ir grąžinimas — Printinė"],"privatumas":["v-privacy","Privatumo politika — Printinė"]};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(".toc a[data-to]");if(!a)return;e.preventDefault();document.getElementById(a.dataset.to)?.scrollIntoView({behavior:"smooth"})});
 function route(){
   const h=location.hash.replace(/^#\/?/,""),m=h.match(/^p\/(.+)$/);
   let v="v-product";
