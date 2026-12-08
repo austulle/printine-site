@@ -550,50 +550,8 @@ body.on-product.buy-on .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 const CATS={foto:"Fotografija",ilius:"Iliustracija",tapyba:"Tapyba",kiti:"Kiti produktai"};
 const SIZES=["A4 · 21×30 cm","A3 · 30×42 cm"];
 const TECH="Giclée, pigmentinis rašalas", PAPER="Hahnemühle Photo Rag 308 g";
-let P=[
-  {id:"kestutis-zilionis-welcome-no-1",t:"Welcome Nº1",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:0,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-1",sz:[45,75]},
-  {id:"karolis-01",t:"A Monument to Incompetence",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:7,ar:"1049/1600",img:"karolis-01",sz:[35,55]},
-  {id:"kriste-01",t:"Be pavadinimo Nº1",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:14,ar:"1117/1600",img:"kriste-01",sz:[40,65]},
-  {id:"vincas-01",t:"Be pavadinimo Nº1",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:21,ar:"1200/1600",img:"vincas-01",sz:[45,75]},
-  {id:"auste-01",t:"Nº12",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:5,ar:"1132/1600",img:"auste-01",sz:[35,55]},
-  {id:"pijus-01",t:"Beirut, 2017",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:12,ar:"1600/1067",img:"pijus-01",sz:[45,75]},
-  {id:"kestutis-zilionis-welcome-no-2",t:"Welcome Nº2",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:19,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-2",sz:[45,75]},
-  {id:"karolis-02",t:"Alps",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:3,ar:"1118/1600",img:"karolis-02",sz:[35,55],gal:[["karolis-alps-photo", 1060, 1600]]},
-  {id:"kriste-02",t:"Be pavadinimo Nº2",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:10,ar:"1509/1600",img:"kriste-02",sz:[40,65]},
-  {id:"vincas-02",t:"Be pavadinimo Nº2",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:17,ar:"1200/1600",img:"vincas-02",sz:[45,75]},
-  {id:"auste-02",t:"Nº20",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:1,ar:"1132/1600",img:"auste-02",sz:[35,55]},
-  {id:"playground",t:"Playground žurnalas",a:"Žurnalas",cat:"kiti",kind:"kiti",y:2025,ed:30,sold:8,ar:"1200/1600",img:"playground",sz:[45]},
-  {id:"pijus-02",t:"Gėlių mūza",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:8,ar:"1600/1280",img:"pijus-02",sz:[45,75]},
-  {id:"kestutis-zilionis-welcome-no-3",t:"Welcome Nº3",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:15,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-3",sz:[45,75]},
-  {id:"karolis-03",t:"Stendas",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:22,ar:"1600/1600",img:"karolis-03",sz:[35,55]},
-  {id:"kriste-03",t:"Be pavadinimo Nº3",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:6,ar:"1075/1600",img:"kriste-03",sz:[40,65]},
-  {id:"vincas-03",t:"Be pavadinimo Nº3",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:13,ar:"1600/1067",img:"vincas-03",sz:[45,75]},
-  {id:"auste-03",t:"Nº25",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:20,ar:"1132/1600",img:"auste-03",sz:[35,55]},
-  {id:"pijus-03",t:"Pastel",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:4,ar:"1067/1600",img:"pijus-03",sz:[45,75]},
-  {id:"kestutis-zilionis-welcome-no-4",t:"Welcome Nº4",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:11,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-4",sz:[45,75]},
-  {id:"karolis-04",t:"Struggle IV",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:18,ar:"1577/1600",img:"karolis-04",sz:[35,55]},
-  {id:"kriste-04",t:"Be pavadinimo Nº4",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:2,ar:"1404/1600",img:"kriste-04",sz:[40,65]},
-  {id:"vincas-04",t:"Be pavadinimo Nº4",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:9,ar:"1600/1067",img:"vincas-04",sz:[45,75]},
-  {id:"auste-04",t:"Nº26",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:16,ar:"1132/1600",img:"auste-04",sz:[35,55]},
-  {id:"pijus-04",t:"Rotterdam",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:0,ar:"1456/966",img:"pijus-04",sz:[45,75]},
-  {id:"kestutis-zilionis-welcome-no-5",t:"Welcome Nº5",a:"Kęstutis Zilionis",cat:"foto",y:2025,ed:30,sold:7,ar:"1280/1600",img:"kestutis-zilionis-welcome-no-5",sz:[45,75]},
-  {id:"karolis-05",t:"Struggle VI",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:14,ar:"1600/1600",img:"karolis-05",sz:[35,55]},
-  {id:"kriste-05",t:"Be pavadinimo Nº5",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:21,ar:"1460/1600",img:"kriste-05",sz:[40,65]},
-  {id:"vincas-05",t:"Be pavadinimo Nº5",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:5,ar:"1200/1600",img:"vincas-05",sz:[45,75]},
-  {id:"auste-05",t:"Nº28",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:12,ar:"1132/1600",img:"auste-05",sz:[35,55]},
-  {id:"pijus-05",t:"Nº2",a:"Pijus Vėberis",cat:"foto",y:2025,ed:30,sold:19,ar:"1067/1600",img:"pijus-05",sz:[45,75]},
-  {id:"kriste-06",t:"Be pavadinimo Nº6",a:"Kristė Stankevičiūtė",cat:"tapyba",y:2025,ed:30,sold:10,ar:"1465/1600",img:"kriste-06",sz:[40,65]},
-  {id:"vincas-06",t:"Be pavadinimo Nº6",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:17,ar:"1200/1600",img:"vincas-06",sz:[45,75]},
-  {id:"auste-06",t:"Nº47",a:"Austė Dzikaraitė",cat:"ilius",y:2025,ed:30,sold:1,ar:"1132/1600",img:"auste-06",sz:[35,55]},
-  {id:"vincas-07",t:"Be pavadinimo Nº7",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:15,ar:"1200/1600",img:"vincas-07",sz:[45,75]},
-  {id:"vincas-08",t:"Be pavadinimo Nº8",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:6,ar:"1200/1600",img:"vincas-08",sz:[45,75]},
-  {id:"war",t:"War",a:"Karolis Strautniekas",cat:"ilius",y:2020,ed:100,sold:13,ar:"1600/1395",img:"karolis-09",sz:[35,55],gal:[["karolis-war-photo", 1600, 1098], ["karolis-06", 1600, 1482], ["karolis-07", 1600, 1512], ["karolis-08", 1600, 1521]]},
-  {id:"vincas-09",t:"Be pavadinimo Nº9",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:20,ar:"1200/1600",img:"vincas-09",sz:[45,75]},
-  {id:"karolis-10",t:"Writing Under Threat",a:"Karolis Strautniekas",cat:"ilius",y:2025,ed:30,sold:4,ar:"1600/1162",img:"karolis-10",sz:[35,55]},
-  {id:"vincas-10",t:"Be pavadinimo Nº10",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:11,ar:"1200/1600",img:"vincas-10",sz:[45,75]},
-  {id:"vincas-11",t:"Be pavadinimo Nº11",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:18,ar:"1280/1600",img:"vincas-11",sz:[45,75]},
-  {id:"vincas-12",t:"Be pavadinimo Nº12",a:"Vincas Čygas",cat:"foto",y:2025,ed:30,sold:2,ar:"1201/1600",img:"vincas-12",sz:[45,75]}
-];
+let P=[];                        // filled from Shopify (loadShop); last copy cached in localStorage
+let SHOP_READY=false;
 const GIFT={id:"dovanu-kuponas",gift:true,t:"Dovanų kuponas",a:"Pasirinkite sumą",amounts:[20,50,100,150]};
 let GIFT_ON=true;                 // switched off when Shopify has no gift-card product
 const GIFT_EVERY=5;              // gift card: 2nd row on the right, then every 5 rows, alternating sides
@@ -680,7 +638,7 @@ function renderShop(){
   $("#filters").innerHTML=opts.map(([k,l])=>`<button data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join("");
   let list=shopList(); const n=list.length;
   if(filter==="all"&&!authors.size) list=withGifts(list);
-  $("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">${filter==="archyvas"?"Išparduotų darbų kol kas nėra.":"Darbų nerasta."}</p>`;
+  $("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">${!SHOP_READY?"Kraunama…":filter==="archyvas"?"Išparduotų darbų kol kas nėra.":"Darbų nerasta."}</p>`;
   $("#shopCount").textContent=darbai(n);
   $("#authLbl").textContent=authors.size?`Autorius (${authors.size})`:"Autorius";
   $("#authOk").textContent=`Rodyti ${darbai(n)}`;
@@ -769,7 +727,8 @@ const HRS=[["I",null],["II",[15,19]],["III",[15,19]],["IV",[15,19]],["V",[15,19]
 let io;
 function renderProduct(id){
   const isGift=id===GIFT.id&&GIFT_ON, p=isGift?null:P.find(x=>x.id===id);
-  if(!isGift&&!p){location.hash="#/parduotuve";return false}
+  if(!isGift&&!p){ if(!SHOP_READY){ $("#v-product").innerHTML=""; return true }   // data still loading → applyShop re-renders
+    location.hash="#/parduotuve";return false}
   const opts=isGift?GIFT.amounts.map(a=>[eur(a),a]):p.kind==="kiti"?[["1 vnt.",p.sz[0]]]:SIZES.map((s,i)=>[s,p.sz[i]]);
   const out=!isGift&&left(p)<=0; let sel=isGift?1:0;
   const title=isGift?GIFT.t:p.t, by=isGift?"Galioja visiems darbams galerijoje ir internetu, 12 mėnesių.":p.a;
@@ -844,35 +803,49 @@ async function sf(query,variables){
     headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":SHOP.token},body:JSON.stringify({query,variables})});
   const j=await r.json(); if(j.errors) throw new Error(j.errors[0].message); return j.data;
 }
-const LOCAL=Object.fromEntries(P.map(p=>[p.id,p])), ORDER=P.map(p=>p.id);   // hand-made data for the first prints
+const PRODUCT_FIELDS=`handle title vendor tags isGiftCard description
+    images(first:10){ nodes{ url width height } }
+    variants(first:10){ nodes{ id title availableForSale quantityAvailable price{ amount } } }`;
+/* All products, 250 per request. If a collection with handle "parduotuve" exists, its manual order is used
+   (Vincas can drag products into order in Shopify → Collections); otherwise oldest first, new products last. */
+async function fetchProducts(){
+  const all=[]; let after=null, src="collection";
+  for(let page=0;page<40;page++){
+    const q=src==="collection"
+      ? `query($a:String) @inContext(country: LT, language: LT){ collection(handle:"parduotuve"){ products(first:250, after:$a, sortKey:COLLECTION_DEFAULT){ nodes{ ${PRODUCT_FIELDS} } pageInfo{ hasNextPage endCursor } } } }`
+      : `query($a:String) @inContext(country: LT, language: LT){ products(first:250, after:$a, sortKey:CREATED_AT){ nodes{ ${PRODUCT_FIELDS} } pageInfo{ hasNextPage endCursor } } }`;
+    const d=await sf(q,{a:after});
+    const conn=src==="collection"?(d.collection&&d.collection.products):d.products;
+    if(!conn){ src="all"; after=null; page=-1; continue; }   // no such collection → all products
+    all.push(...conn.nodes);
+    if(!conn.pageInfo.hasNextPage) break;
+    after=conn.pageInfo.endCursor;
+  }
+  return {products:{nodes:all}};
+}
 async function loadShop(){
   try{ const c=JSON.parse(localStorage.getItem("shop-cache")||"null");      // show last known Shopify data instantly
-    if(c&&Date.now()-c.t<864e5) applyShop(c.d) }catch(e){}
-  const d=await sf(`query @inContext(country: LT, language: LT){ products(first:250, sortKey:CREATED_AT){ nodes{
-    handle title vendor tags isGiftCard
-    images(first:10){ nodes{ url width height } }
-    variants(first:10){ nodes{ id title availableForSale quantityAvailable price{ amount } } } } } }`);
-  try{ localStorage.setItem("shop-cache",JSON.stringify({t:Date.now(),d})) }catch(e){}
+    if(c&&c.v===2&&Date.now()-c.t<864e5) applyShop(c.d) }catch(e){}
+  const d=await fetchProducts();
+  try{ localStorage.setItem("shop-cache",JSON.stringify({v:2,t:Date.now(),d})) }catch(e){}
   applyShop(d);
 }
 function applyShop(d){
-  const local=LOCAL;
   const items=d.products.nodes.filter(n=>!n.isGiftCard).map(n=>{
-    const tags=n.tags.map(t=>t.toLowerCase()), L=local[n.handle]||{};
-    const cat=Object.keys(CAT_TAG).find(t=>tags.includes(t)), ed=+((tags.find(t=>/^tirazas-\d+$/.test(t))||"").split("-")[1]||L.ed||30);
+    const tags=n.tags.map(t=>t.toLowerCase());
+    const tag=re=>(tags.find(t=>re.test(t))||"").split("-").pop();
+    const cat=Object.keys(CAT_TAG).find(t=>tags.includes(t)), ed=+tag(/^tirazas-\d+$/)||30;
+    const y=+tag(/^metai-\d{4}$/)||+((n.description||"").match(/,\s*((?:19|20)\d\d)\./)||[])[1]||new Date().getFullYear();
     const v=n.variants.nodes, stock=v.reduce((a,x)=>a+Math.max(0,x.quantityAvailable||0),0);
     const img=n.images.nodes[0]||{};
-    const it={...L,id:n.handle,t:n.title,a:n.vendor,cat:cat?CAT_TAG[cat]:(L.cat||"foto"),ed,sold:Math.max(0,ed-Math.min(ed,stock)),
-      sz:v.map(x=>+x.price.amount),vids:v.map(x=>x.id),av:v.map(x=>x.availableForSale),y:L.y||new Date().getFullYear()};
+    const it={id:n.handle,t:n.title,a:n.vendor,cat:cat?CAT_TAG[cat]:"foto",ed,sold:Math.max(0,ed-Math.min(ed,stock)),y,
+      sz:v.map(x=>+x.price.amount),vids:v.map(x=>x.id),av:v.map(x=>x.availableForSale),
+      src:img.url,ar:`${img.width||1200}/${img.height||1600}`,gal:n.images.nodes.slice(1).map(x=>[x.url,x.width,x.height])};
     if(it.cat==="kiti") it.kind="kiti";
-    if(!L.img){ it.src=img.url; it.ar=`${img.width||1200}/${img.height||1600}`;
-      it.gal=n.images.nodes.slice(1).map(x=>[x.url,x.width,x.height]); }
     if(!v.some(x=>x.availableForSale)) it.sold=ed;          // sold out in Shopify → archive
     return it;
   });
-  const order=ORDER;                                         // keep the hand-made order, new products after
-  items.sort((a,b)=>((order.indexOf(a.id)+1)||1e4)-((order.indexOf(b.id)+1)||1e4));
-  if(items.length) P=items;
+  P=items.filter(p=>p.src); SHOP_READY=true;
   GIFT_ON=d.products.nodes.some(n=>n.isGiftCard);
   cart=cart.filter(it=>it.gift?GIFT_ON:P.some(p=>p.id===it.id)).map(it=>{const p=P.find(x=>x.id===it.id);
     if(p&&!it.gift){const i=SIZES.indexOf(it.size);const k=i<0?0:i;it.vid=p.vids[k];it.price=p.sz[k]??it.price}return it});
@@ -912,7 +885,7 @@ function route(){
 }
 addEventListener("hashchange",route);
 renderCart();route();
-loadShop().catch(e=>console.warn("Shopify:",e.message));   // static list stays if Shopify is unreachable
+loadShop().catch(e=>{console.warn("Shopify:",e.message); if(!SHOP_READY){SHOP_READY=true; route()}});   // static list stays if Shopify is unreachable
 </script>
 </body>
 </html>
