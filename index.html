@@ -274,12 +274,13 @@ h1,h2{font-family:"Helvetica Neue Medium","HelveticaNeue-Medium",var(--f);font-w
 @media (max-width:860px){.contact .info2,.contact .ph{grid-column:1/-1}}
 
 /* ---------- legal / info pages ---------- */
-.legal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-.legal .toc{grid-column:1/4;position:sticky;top:96px;align-self:start;font-size:14px;line-height:1.9}
+.legal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-top:clamp(28px,5vw,64px)}
+.legal .toc{grid-column:1/4;position:sticky;top:96px;align-self:start;font-size:14px;line-height:1.9;padding-top:.6em}
+.legal .body>h1{margin:0 0 clamp(28px,3.4vw,48px)}
 .legal .toc a{display:block;color:var(--muted)}.legal .toc a:hover{color:var(--ink)}
 .legal .body{grid-column:5/12;max-width:68ch;font-size:16px;line-height:1.6}
 .legal h2{font-size:clamp(22px,2vw,28px);line-height:1.15;margin:clamp(40px,4vw,56px) 0 14px;padding-top:14px;border-top:1px solid var(--rule);scroll-margin-top:96px}
-.legal h2:first-child{margin-top:0}
+.legal h1+h2{margin-top:0}
 .legal h3{font-size:16px;margin:24px 0 6px}
 .legal p,.legal ul,.legal ol{margin:0 0 12px}
 .legal ul,.legal ol{padding-left:1.2em}.legal li{margin-bottom:6px}
@@ -417,10 +418,10 @@ body.on-product.buy-on .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 
 <!-- SHIPPING & RETURNS -->
 <main class="view wrap" id="v-ship">
-  <div class="phead"><h1 class="display">Pristatymas ir grąžinimas</h1></div>
   <section class="legal">
     <nav class="toc" aria-label="Turinys"><a href="#/pristatymas" data-to="s-pristatymas">Pristatymas</a><a href="#/pristatymas" data-to="s-atsiemimas">Atsiėmimas galerijoje</a><a href="#/pristatymas" data-to="s-grazinimas">Grąžinimas</a><a href="#/pristatymas" data-to="s-brokas">Pažeista prekė</a><a href="#/pristatymas" data-to="s-forma">Atsisakymo forma</a></nav>
     <div class="body">
+      <h1 class="display">Pristatymas ir grąžinimas</h1>
       <h2 id="s-pristatymas">Pristatymas</h2>
       <p>Užsakymus išsiunčiame per 1–3 darbo dienas nuo apmokėjimo. Išsiuntę atsiųsime el. laišką su siuntos sekimo nuoroda.</p>
       <table>
@@ -469,10 +470,10 @@ body.on-product.buy-on .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 
 <!-- PRIVACY -->
 <main class="view wrap" id="v-privacy">
-  <div class="phead"><h1 class="display">Privatumo politika</h1></div>
   <section class="legal">
     <nav class="toc" aria-label="Turinys"><a href="#/privatumas" data-to="p-valdytojas">Duomenų valdytojas</a><a href="#/privatumas" data-to="p-duomenys">Kokius duomenis tvarkome</a><a href="#/privatumas" data-to="p-gavejai">Kam perduodame</a><a href="#/privatumas" data-to="p-slapukai">Slapukai</a><a href="#/privatumas" data-to="p-teises">Jūsų teisės</a></nav>
     <div class="body">
+      <h1 class="display">Privatumo politika</h1>
       <h2 id="p-valdytojas">Duomenų valdytojas</h2>
       <p><span class="fill">[Pardavėjo pavadinimas]</span>, įmonės kodas <span class="fill">[kodas]</span>, <span class="fill">[registracijos adresas]</span> (toliau – Printinė). Klausimais dėl asmens duomenų rašykite <a class="u" href="mailto:labas@printine.lt">labas@printine.lt</a>.</p>
 
